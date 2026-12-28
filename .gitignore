@@ -1,0 +1,15 @@
+
+# Local device files and generated artifacts
+*.dpapi
+*.pfx
+*.p12
+*.pem
+*.key
+*.log
+*.whl
+.DS_Store
+*.xcuserstate
+__pycache__/
+*.pyc
+.env.local
+*.mobileprovision

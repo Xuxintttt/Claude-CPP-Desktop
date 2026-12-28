@@ -1,0 +1,553 @@
+/* Claude C++ | 八幅画. CSS variables follow the active chapter even in portals.
+   Keep all illustration and text decoration out of remoting and xterm surfaces. */
+:root[data-book-plate="1"], .cpp-mat[data-print="1"] {
+  --paint: #28427e; --night-paint: #adc6ff; --ochre: #ffad35; --rouge: #bb443d; --wash: #f7eddb;
+  --painting: url("/plates/01-marigold.webp"); --focal: 50% 34%;
+}
+:root[data-book-plate="2"], .cpp-mat[data-print="2"] {
+  --paint: #a13441; --night-paint: #ffa5ac; --ochre: #f39b86; --rouge: #453343; --wash: #f9e8de;
+  --painting: url("/plates/02-plum.webp"); --focal: 51% 54%;
+}
+:root[data-book-plate="3"], .cpp-mat[data-print="3"] {
+  --paint: #395277; --night-paint: #ffce7a; --ochre: #f9b838; --rouge: #cf5738; --wash: #f4e4c9;
+  --painting: url("/plates/03-rabbits.webp"); --focal: 50% 58%;
+}
+:root[data-book-plate="4"], .cpp-mat[data-print="4"] {
+  --paint: #066689; --night-paint: #78d8ed; --ochre: #ffc649; --rouge: #e14b31; --wash: #d7ebeb;
+  --painting: url("/plates/04-reef.webp"); --focal: 50% 50%;
+}
+:root[data-book-plate="5"], .cpp-mat[data-print="5"] {
+  --paint: #91293a; --night-paint: #ffafbc; --ochre: #dd786e; --rouge: #663a4b; --wash: #f3dbd7;
+  --painting: url("/plates/05-vine.webp"); --focal: 51% 55%;
+}
+:root[data-book-plate="6"], .cpp-mat[data-print="6"], #root .plugin-sidebar[data-plate="6"] {
+  --paint: #793c69; --night-paint: #f5b0cb; --ochre: #ffa934; --rouge: #348eae; --wash: #efe2dc;
+  --painting: url("/plates/06-roost.webp"); --focal: 50% 36%;
+}
+:root[data-book-plate="7"], .cpp-mat[data-print="7"] {
+  --paint: #106460; --night-paint: #72e1ca; --ochre: #ffc544; --rouge: #d95439; --wash: #d9eade;
+  --painting: url("/plates/07-whalecity.webp"); --focal: 50% 36%;
+}
+:root[data-book-plate="8"], .cpp-mat[data-print="8"] {
+  --paint: #984028; --night-paint: #ffa485; --ochre: #feb725; --rouge: #097fac; --wash: #f6e7cb;
+  --painting: url("/plates/08-sail.webp"); --focal: 50% 53%;
+}
+:root {
+  --saying: 17px;
+  --display-face: "Iowan Old Style", "Baskerville", Georgia, "Songti SC", "STSong", "FangSong", "SimSun", serif;
+  --fiber: url("./paper-fibres.svg");
+}
+:is(body, #root) {
+  --hue: var(--paint);
+  --inkfill: color-mix(in srgb, var(--hue) 31%, var(--paper));
+  --draw-ink: #303133;
+  --edge: color-mix(in srgb, var(--paint) 29%, #b9af96);
+  --sun-paper: #fffdf6;
+  --plate-edge: #fffef7;
+  --printing-shadow: rgba(44, 37, 20, .13);
+  --book-stroke: color-mix(in srgb, var(--hue) 32%, var(--line));
+}
+:root[data-theme="dark"] :is(body, #root) {
+  --hue: var(--night-paint);
+  --draw-ink: #eee6d6;
+  --edge: color-mix(in srgb, var(--hue) 25%, #3c3a37);
+  --sun-paper: #242327;
+  --plate-edge: #4f4b45;
+  --printing-shadow: #0006;
+}
+/* The normal preset takes its colors from each print. Native appearance settings
+   and every alternative/custom theme retain their original color controls. */
+:root:not([data-preset]) #root, :root[data-preset="codex"] :is(body, #root) {
+  --paper: color-mix(in srgb, var(--wash) 17%, #fffdf7);
+  --chrome: color-mix(in srgb, var(--wash) 45%, #fffbf3);
+  --chrome-dark: color-mix(in srgb, var(--wash) 74%, #fcf4e9);
+  --ink: #343538;
+  --strong: #242a32;
+  --muted: #65645f;
+  --line: color-mix(in srgb, var(--paint) 10%, #e1dcd0);
+  --input: #fffefb;
+  --inactive: #8d887d;
+}
+:root[data-theme="dark"][data-preset="codex"] :is(body, #root) {
+  --paper: color-mix(in srgb, var(--paint) 7%, #1e2023);
+  --chrome: color-mix(in srgb, var(--paint) 12%, #24262a);
+  --chrome-dark: color-mix(in srgb, var(--paint) 18%, #2f3034);
+  --ink: #e9e6dc; --strong: #fffbf0; --muted: #c1bcb3;
+  --line: color-mix(in srgb, var(--hue) 10%, #49484a);
+  --input: #1b1c20; --inactive: #a19c94;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) :is(body, #root) {
+    --hue: var(--night-paint); --draw-ink: #eee6d6; --edge: #78716c;
+    --paper: #1d1f22; --chrome: #27282a; --chrome-dark: #303133;
+    --ink: #e9e6dc; --strong: #fffbf0; --muted: #c1bcb3;
+    --line: #525155; --input: #1b1c20; --inactive: #a19c94;
+    --sun-paper: #25252a; --plate-edge: #494641; --printing-shadow: #0005;
+  }
+}
+:root:not([data-preset]) #root, :root[data-preset="codex"] :is(body, #root) {
+  --accent: var(--hue); --focus: var(--hue); --link: var(--hue);
+  --soft: var(--chrome); --border: var(--line); --surface: var(--paper); --input-bg: var(--input);
+  --line-subtle: color-mix(in srgb, var(--line) 72%, transparent);
+  --selected: color-mix(in srgb, var(--hue) 14%, var(--paper));
+  --hover: color-mix(in srgb, var(--hue) 7%, var(--paper));
+  --selection: color-mix(in srgb, var(--hue) 23%, var(--paper));
+  --sidebar: var(--chrome); --toolbar: var(--paper);
+  --sidebar-ink: var(--ink); --toolbar-ink: var(--ink);
+  --accent-soft: color-mix(in srgb, var(--hue) 10%, transparent);
+  --accent-ring: color-mix(in srgb, var(--hue) 22%, transparent);
+  --button: var(--paint); --button-ink: #fffef8; --accent-ink: var(--paper);
+
+  color: var(--ink);
+}
+#root .cpp-inscription {
+  flex: none; box-sizing: border-box; line-height: var(--saying); height: var(--saying);
+  align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 10px;
+  color: var(--muted); background: var(--sun-paper); letter-spacing: .115em;
+  font-family: "Songti SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 450; font-size: 9px; user-select: none; pointer-events: none;
+  white-space: nowrap; z-index: 22; flex-shrink: 0;
+}
+#root .cpp-inscription::before, #root .cpp-inscription::after {
+  content: ""; width: 19px; height: 1px; background: var(--edge); opacity: .62;
+}
+#root .settings-page { top: var(--saying); }
+#root .cpp-brush { display: block; color: var(--rouge); flex: none; overflow: visible; }
+:root[data-theme="dark"] #root .cpp-brush { color: var(--ochre); }
+#root .cpp-swatches { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+#root .cpp-swatches i { width: 10px; height: 9px; display: block; background: var(--paint); border-radius: 58% 52% 43% 55%; transform: rotate(-13deg); }
+#root .cpp-swatches i:nth-child(2) { background: var(--ochre); transform: rotate(25deg); }
+#root .cpp-swatches i:nth-child(3) { background: var(--rouge); border-radius: 44% 60% 65% 46%; }
+#root .cpp-print {
+  display: grid; padding: 0; border: none; min-width: 0; min-height: 0;
+  grid-template-columns: minmax(0, 1fr); gap: 11px; box-shadow: none;
+  background: transparent; align-items: start; text-align: start; color: var(--strong);
+  overflow: visible; flex: none; cursor: zoom-in; border-radius: 6px;
+}
+#root .cpp-print:hover, #root .cpp-print:active { background: transparent; box-shadow: none; transform: none; }
+#root .cpp-print-image { width: 100%; position: relative; display: block; isolation: isolate; }
+#root .cpp-print-image img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; pointer-events: none; }
+#root .cpp-print--page { width: 100%; margin: auto; align-self: center; transform: rotate(-1.15deg); }
+#root .cpp-print--page .cpp-print-image, #root .cpp-print--home .cpp-print-image {
+  aspect-ratio: 1; padding: clamp(6px, .8vw, 11px);
+  border-radius: 3px 4px 3px 6px; border: 1px solid color-mix(in srgb, var(--edge) 60%, transparent);
+  background: var(--plate-edge) var(--fiber);
+  box-shadow: 0 1px 2px var(--printing-shadow), 2px 7px 0 -3px var(--chrome), 2px 7px 0 -2px var(--line), 0 13px 21px -11px var(--printing-shadow);
+  transition: rotate .23s var(--ease-out), box-shadow .23s var(--ease-out);
+}
+#root .cpp-print--page .cpp-print-image img, #root .cpp-print--home .cpp-print-image img {
+  position: absolute; inset: 1.9%; width: 96.2%; height: 96.2%;
+  clip-path: polygon(0 .6%, 14% .1%, 22% .35%, 38% .2%, 47% .45%, 85% .12%, 99.6% .5%, 100% 26%, 99.6% 71%, 100% 98.8%, 87% 99.6%, 51% 99.8%, 40% 99.5%, 16% 100%, 0 99.35%, .3% 65%, 0 34%);
+}
+#root .cpp-print--page:hover { transform: rotate(-1.15deg); }
+#root .cpp-print--page:hover .cpp-print-image { rotate: 1deg; }
+#root .cpp-print--page .cpp-print-image::after {
+  content: ""; position: absolute; top: -9px; left: calc(50% - 44px); width: 88px; height: 23px;
+  background: repeating-linear-gradient(-32deg, #ffffff45 0 2px, transparent 2px 6px), color-mix(in srgb,var(--ochre) 43%, #f1e6cd);
+  opacity: .84; transform: rotate(4deg);
+  clip-path: polygon(1% 0, 98% 0, 100% 16%, 98% 34%, 100% 50%, 99% 83%, 100% 100%, 0 100%, 2% 78%, 0 68%, 2% 41%, 0 27%);
+}
+#root .cpp-print-mark {
+  display: flex; align-items: center; gap: 10px; padding: 8px 7px 0;
+  color: var(--strong); font-family: var(--display-face); font-size: 16px; letter-spacing: .12em; font-weight: 600;
+}
+#root .cpp-print-mark b, #root .cpp-heading-count b {
+  font: italic 600 17px/1 Georgia,"Times New Roman",serif; color: var(--hue); letter-spacing: 0;
+}
+#root .cpp-print-mark > i, #root .cpp-heading-count > span { width: 28px; height: 1px; background: var(--edge); }
+#root .cpp-print-mark small { font: 400 12px/1.4 var(--ui-font-family,sans-serif); color: var(--muted); margin-inline-start: 3px; }
+
+/* The opening spread. The print is a separate grid cell, never behind fields. */
+#root :is(.environment-picker, .account-gate, .initialization, .boot-screen, .welcome, .client-loading, .settings-main, .management-content, .modal, .host-approval-modal) {
+  background: var(--paper) var(--fiber);
+}
+#root :is(.client-toolbar, .local-background, .initialization-brand, .account-gate-header) {
+  display: flex; align-items: center; min-width: 0;
+}
+#root :is(.account-brand, .client-toolbar strong, .initialization-brand strong, .sidebar-brand, .cpp-mat header strong) {
+  font-family: var(--display-face); color: var(--strong);
+  letter-spacing: -.025em; font-weight: 700; font-size: 21px; line-height: 1.2;
+}
+#root :is(.sidebar-brand .brand-logo, .client-toolbar .brand-logo, .account-brand img, .initialization-brand img) {
+  display: block; width: 32px; height: 32px; border-radius: 0; object-fit: contain; box-shadow: none;
+}
+#root .client-toolbar { padding: 11px 26px; background: var(--paper) var(--fiber); }
+#root .local-background { background-color: var(--chrome); padding-inline: 25px; color: var(--ink); }
+#root :is(.environment-picker,.account-gate) {
+  display: grid; grid-template-columns: minmax(0,1.08fr) minmax(365px,.92fr);
+  grid-template-rows: auto 1fr auto; gap: clamp(14px, 3vh, 32px) clamp(32px, 6vw, 98px);
+  padding: clamp(17px, 2.8vh, 28px) max(4.8vw, (100% - 1110px)/2) 24px;
+  place-items: center; align-content: start; overflow: auto;
+}
+#root .environment-picker { container-type: inline-size; }
+#root :is(.environment-picker-header,.account-gate-header) { grid-area: 1 / 1 / 2 / -1; }
+#root :is(.environment-picker,.account-gate) > .cpp-print {
+  grid-area: 2 / 1; max-width: min(100%, 67vh, 560px); justify-self: center;
+}
+#root :is(.account-entry,.environment-picker-body) {
+  grid-area: 2 / 2; width: min(100%, 416px); max-width: 100%;
+  margin: auto; padding: 0; border: 0; box-shadow: none;
+  background: none; text-align: start; min-width: 0;
+}
+#root .account-key-page .account-entry { width: min(100%, 485px); }
+#root .account-entry .account-avatar.large { margin: 0; box-shadow: 0 0 0 4px var(--plate-edge), 0 0 0 5px var(--line); }
+#root :is(.account-entry h1, .environment-picker h1, .initialization-title h1, .welcome h1, .settings-sidebar h2, .cpp-heading h3, .boot-screen h1, .management-header h1, .modal-head h2) {
+  font-family: var(--display-face); font-weight: 700; letter-spacing: .018em; color: var(--strong); text-wrap: pretty;
+}
+#root :is(.account-entry h1,.environment-picker h1,.initialization-title h1,.welcome h1) {
+  margin: 14px 0 12px; font-size: clamp(1.86rem, 2.75vw, 2.65rem); line-height: 1.28;
+}
+#root .environment-picker h1 { font-size: clamp(2.2rem,3.25vw,3.05rem); }
+#root .environment-picker-body p { max-width: 32em; font-size: 1.04rem; line-height: 1.85; }
+#root .environment-actions { margin-block-start: 26px; gap: 12px; }
+#root .environment-actions > button { min-height: 45px; padding-inline: 17px; }
+#root .environment-actions > button:first-child:not(:only-child) {
+  background: var(--paint); border-color: var(--paint); color: #fffdf6; box-shadow: 0 3px 0 color-mix(in srgb,var(--paint) 63%,black);
+}
+#root .account-entry-intro { line-height: 1.7; margin-bottom: 20px; }
+#root .account-field { font-weight: 550; color: var(--ink); }
+#root .account-field input { height: 43px; padding-inline: 13px; font-size: 1rem; }
+#root .account-entry form { width: 100%; }
+#root .account-entry fieldset { gap: 15px; }
+#root .account-entry fieldset .primary { min-height: 45px; font-size: 1.05rem; }
+#root :is(.account-recovery-note,.account-local-note) { line-height: 1.7; text-align: start; justify-content: flex-start; }
+#root .account-exit-app { grid-area: 3 / 2; margin: 0; }
+#root .initialization-brand { padding: 21px clamp(26px, 4vw, 68px); }
+#root .cpp-install-spread {
+  width: min(93%, 1280px); margin: clamp(18px, 5vh, 70px) auto 48px;
+  display: grid; grid-template-columns: minmax(235px, .75fr) minmax(610px, 1.25fr);
+  gap: clamp(36px, 5vw, 82px); align-items: start;
+}
+#root .cpp-install-spread > .cpp-print { position: sticky; top: 44px; margin: 12px auto 0; max-width: min(100%, 68vh); align-self: start; }
+#root .initialization-content { min-width: 0; width: 100%; margin: 0; }
+#root .initialization-title h1 { margin: 0 0 14px; font-size: clamp(1.85rem, 2.4vw, 2.26rem); }
+#root .initialization-title > p, #root .settings-content .section-title > p { line-height: 1.76; }
+#root .initialization-steps { margin-bottom: 27px; gap: 20px; flex-wrap: wrap; }
+#root .initialization-steps li { font-size: 13px; }
+#root .initialization-steps li:not(:last-child)::after { content: ""; margin-inline-start: 4px; width: clamp(14px, 2.5vw, 32px); height: 1px; background: var(--edge); }
+#root .initialization-steps li > span { border: 1px solid var(--edge); background: var(--chrome); border-radius: 53% 47% 57% 43%; color: var(--ink); }
+#root .initialization-steps li[aria-current] { font-weight: 650; color: var(--hue); }
+#root .initialization-steps li[aria-current] > span { background: var(--paint); border-color: var(--paint); color: white; }
+#root .initialization-ready { color: var(--ink); background: color-mix(in srgb, var(--success) 6%, var(--paper)); }
+#root .cpp-boot-logo { width: 78px; height: 78px; margin-bottom: 10px; }
+#root .client-loading { color: var(--hue); }
+#root .client-loading::before { content:""; width: 31px; height: 31px; background: url("./logo.png") center/contain no-repeat; }
+#root .client-loading .spin { width: 13px; height: 13px; }
+@media (max-width: 1010px) {
+  #root .cpp-install-spread { width: calc(100% - 60px); max-width: 760px; margin-top: 5px; display:block; }
+  #root .cpp-install-spread > .cpp-print {
+    position: relative; top: auto; width: 100%; max-width: none; height: 110px; transform: none;
+    margin: 10px 0 25px;
+  }
+  #root .cpp-install-spread > .cpp-print .cpp-print-image { height: 110px; aspect-ratio: auto; }
+  #root .cpp-install-spread > .cpp-print img { object-position: var(--focal); width: 98%; height: 90%; inset: 5% 1%; }
+  #root .cpp-install-spread .cpp-print-mark { display: none; }
+  #root :is(.account-gate,.environment-picker) { gap: 16px 33px; padding: 18px 30px; }
+}
+@media (max-height: 680px) {
+  #root .account-entry .account-entry-intro { margin-bottom: 13px; }
+  #root .account-entry fieldset { gap: 10px; }
+  #root .account-entry h1 { margin: 7px 0; font-size: 1.75rem; }
+  #root .account-entry .account-field input { height: 38px; }
+  #root :is(.account-gate,.environment-picker) { row-gap: 13px; padding-block: 12px; }
+  #root .account-entry .account-local-note, #root .account-entry .account-recovery-note { margin-block: 10px 4px; }
+  #root .cpp-install-spread { margin-top: 10px; }
+  #root .initialization-brand { padding-block: 13px; }
+}
+@media (max-width: 765px) {
+  #root :is(.account-gate,.environment-picker) { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto 1fr auto; }
+  #root :is(.account-gate,.environment-picker) > .cpp-print { grid-area: 2 / 1; width: min(100%,420px); max-width: none; transform: none; }
+  #root :is(.account-gate,.environment-picker) .cpp-print-image { aspect-ratio: auto; height: 120px; }
+  #root :is(.account-gate,.environment-picker) .cpp-print-image img { object-position: var(--focal); }
+  #root :is(.account-gate,.environment-picker) .cpp-print-mark { display: none; }
+  #root :is(.account-entry,.environment-picker-body) { grid-area: 3 / 1; }
+  #root .account-exit-app { grid-area: 4 / 1; }
+}
+#root .client-stage:has(.ssh-sidebar) .environment-picker {
+  grid-template-columns: minmax(0,1fr); padding-inline: 24px; grid-template-rows: auto 1fr auto 1fr; gap: 24px;
+}
+#root .client-stage:has(.ssh-sidebar) .environment-picker .cpp-print { grid-area: 2 / 1; max-width: min(430px,90%); margin-block: auto 0; }
+#root .client-stage:has(.ssh-sidebar) .environment-picker .cpp-print-image { height: clamp(100px,30vh,270px); aspect-ratio: auto; }
+#root .client-stage:has(.ssh-sidebar) .environment-picker .cpp-print-image img { object-position: 50% 41%; }
+#root .client-stage:has(.ssh-sidebar) .environment-picker .cpp-print-mark,
+#root .client-stage:has(.ssh-sidebar) .environment-picker .cpp-brush { display: none; }
+#root .client-stage:has(.ssh-sidebar) .environment-picker-body { grid-area: 3 / 1; }
+
+/* A compact frontispiece introduces each section without moving form controls
+   into an image. On short windows, the nav scrolls independently. */
+#root .settings-page { --s-content: 805px; --s-gutter: max(34px, (100% - var(--s-content)) / 2); --s-radius: 13px; }
+#root :is(.workspace-sidebar,.settings-sidebar) {
+  background: var(--sidebar,var(--chrome)) var(--fiber);
+  border-color: var(--line);
+}
+#root .settings-sidebar { width: clamp(224px, 21.6vw, 285px); padding: 19px 16px 17px; overflow-y: auto; }
+#root .settings-sidebar > * { flex: none; }
+#root .settings-sidebar h2 { margin: 20px 13px 15px; font-size: 1.78rem; }
+#root .settings-sidebar nav { margin-bottom: 18px; }
+#root .settings-sidebar nav button { font-size: 1.02rem; min-height: 38px; padding-inline: 13px; gap: 12px; border: 1px solid transparent; }
+#root .settings-sidebar nav button .lucide { width: 18px; height: 18px; flex: none; color: var(--draw-ink); }
+#root :is(.settings-sidebar nav button.selected,.sidebar-link.selected,.sidebar-tab.selected,.sidebar-brand.selected,.ssh-host-row.selected) {
+  background-color: var(--selected); color: var(--strong);
+  border-color: color-mix(in srgb, var(--hue) 28%, transparent); border-radius: 8px 11px 9px 7px;
+}
+#root .settings-sidebar nav button.selected { font-weight: 650; }
+#root .settings-sidebar nav button.selected::before {
+  inset-inline-start: 0; width: 4px; top: 5px; bottom: 5px; background: var(--hue); rotate: 3deg;
+  clip-path: polygon(12% 10%, 100% 0, 83% 88%, 61% 100%, 0 98%);
+}
+#root .settings-sidebar nav button.selected::after { content:""; margin-inline-start: auto; background: var(--hue); width: 6px; height: 6px; border-radius: 56% 46% 63% 38%; }
+#root .settings-nav-divider { margin: 8px 13px; border: none; background: transparent; border-top: 1px dashed var(--edge); opacity: .53; }
+#root .cpp-book-button {
+  display: flex; align-items: center; gap: 10px; border: 0; background: transparent;
+  color: var(--hue); font-size: 13px; justify-content: start; padding: 12px 13px; margin: auto 0 0;
+}
+#root .cpp-book-button:hover { background: var(--hover); }
+#root .settings-page .settings-content { padding: clamp(21px,4.25vh,48px) var(--s-gutter) 60px; }
+#root .cpp-chapter-header {
+  position: relative; border-radius: 3px 14px 6px 11px; overflow: hidden; display: flex;
+  align-items: stretch; justify-content: space-between; gap: 0; min-height: 118px;
+  background: color-mix(in srgb, var(--hue) 6%, var(--chrome)) var(--fiber);
+  border: 1px solid var(--line); margin-bottom: 23px; isolation: isolate;
+}
+#root .cpp-heading { position: relative; min-width: 0; flex: 1; padding: 19px 18px 18px clamp(16px,2.2vw,32px); align-self: center; }
+#root .cpp-heading-count { display: flex; gap: 9px; align-items: center; color: var(--hue); font-size: .87rem; font-weight: 550; letter-spacing: .14em; }
+#root .cpp-heading-count b { font-size: 15px; }
+#root .cpp-heading h3 { margin: 6px 0 5px; font-size: clamp(1.75rem, 2.28vw, 2.35rem); line-height: 1.3; overflow-wrap: anywhere; }
+#root .cpp-heading .cpp-brush { margin-inline-start: -3px; width: 63px; height: 7px; }
+#root .cpp-print--thumb { position: relative; width: 43%; align-self: stretch; border-radius: 0; }
+#root .cpp-print--thumb .cpp-print-image { position: absolute; inset: 0; height: 100%; overflow: hidden;
+  clip-path: polygon(13% 0,100% 0,100% 100%,1% 100%,2% 96%,1% 93%,4% 87%,3% 84%,6% 77%,5% 73%,7% 67%,6% 63%,9% 50%,7.8% 47%,10% 40%,9% 36%,11% 32%,10% 26%,13% 17%,11% 13%,14% 4%);
+}
+#root .cpp-chapter-header:dir(rtl) .cpp-print-image { transform:scaleX(-1); }
+#root .cpp-print--thumb img { object-position: var(--focal); transition: transform .32s var(--ease-out); }
+#root .cpp-print--thumb:hover img { transform: scale(1.035); }
+#root .settings-page[data-plate="3"] .cpp-print--thumb img { object-position: 50% 67%; }
+#root .settings-page[data-plate="7"] .cpp-print--thumb img { object-position: 50% 36%; }
+#root .settings-content .section-title { margin: 0 0 20px; }
+#root .settings-page:not([data-section="network"]):not([data-section="account"]) .settings-content .section-title > h3:first-child {
+  display: none;
+}
+#root .settings-content .section-title:has(>h3:only-child) { margin:0; }
+#root .settings-page[data-section="appearance"] .appearance-title-row { justify-content: flex-end; }
+#root .settings-page[data-section="network"] .settings-content .section-title h3 { font-size: 1.22rem; }
+#root .settings-page .settings-content .section-title p { color: var(--muted); font-size: .99rem; }
+#root .settings-content .appearance-save-state { font-size: .9rem; }
+#root .cpp-attribution { line-height: 1.9; font-size: 1rem; margin: 0 0 21px; color: var(--muted); }
+#root .cpp-attribution b { font-family: var(--display-face); color: var(--strong); font-size: 1.25rem; }
+#root .settings-content :is(.settings-card,.account-profile,.about-result,.vault-editor,.archive-list,.project-recovery-card,.theme-selector,.proxy-source-card),
+#root :is(.guest-profile-options,.initialization-operation,.initialization-notice,.start-project-box,.proxy-chain,.ssh-host-item,.device-checks,.setup-progress) {
+  border-color: var(--line); border-radius: 12px 10px 14px 9px;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--line) 45%, transparent);
+}
+#root .settings-page .settings-card, #root .guest-profile-options {
+  background-color: color-mix(in srgb, var(--input) 83%,var(--paper));
+}
+#root .settings-page .account-profile { box-shadow: none; }
+#root .settings-page .settings-footer { background: var(--paper) var(--fiber); border-color: var(--line); }
+#root .settings-page .settings-content h4 { color: var(--strong); }
+#root .settings-page .settings-content .settings-row + .settings-row { border-top-color: var(--line-subtle); }
+#root .settings-content input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=hidden]),
+#root .account-field :is(input,textarea),#root .initialization input[type=text],#root .modal :is(input[type=text],input[type=password],textarea) {
+  color: var(--ink); background: var(--input); border-radius: 9px 7px 10px 7px; border-color: var(--line);
+}
+#root :is(.account-field, .modal, .settings-content, .initialization) :is(input,textarea):focus-visible,
+#root .inline-select-trigger:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#root button.primary:not(.danger, .destructive, [data-danger=true]) {
+  color: var(--button-ink); border: 1px solid var(--button); background: var(--button) var(--fiber);
+  border-radius: 10px 8px 11px 7px; font-weight: 600;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--button) 65%, black);
+}
+#root button.primary:not(:disabled,.danger,.destructive):hover { background-color: color-mix(in srgb,var(--button) 93%,white); transform: translateY(-1px); }
+#root button.primary:not(:disabled):active { box-shadow: none; transform: translateY(1px); }
+#root .text-button { color: var(--link); }
+#root :is(.settings-page, .account-entry, .initialization, .modal, .ssh-sidebar) .text-button:hover { text-underline-offset: 3px; }
+#root .appearance-switch input:checked, #root input[role=switch]:checked { accent-color: var(--accent); }
+#root :is(input[type=checkbox], input[type=radio]) { accent-color: var(--accent); }
+#root :is(.settings-content, .initialization) .inline-select-trigger { border-radius: 8px 7px 9px 6px; }
+#root .sidebar-link, #root .project-disclosure { color: var(--sidebar-ink); }
+#root .sidebar-top { min-height: 59px; padding-inline: 5px; border-bottom: 1px dashed var(--edge); }
+#root .sidebar-brand { font-size: 20px; margin-inline-start: -5px; padding: 5px; }
+#root .sidebar-brand.selected { background: transparent; }
+#root .sidebar-navigation { padding-block: 12px; }
+#root .sidebar-link { min-height: 34px; border-radius: 8px 11px 7px 8px; }
+#root .sidebar-link .lucide { color: var(--draw-ink); }
+#root .sidebar-bottom { position:relative; border-color: var(--line); }
+#root .sidebar-bottom .cpp-cityline { margin: 1px 3px 5px; opacity: .96; }
+#root .cpp-cityline .cpp-print-image { height: clamp(38px, 7.7vh, 84px); overflow: hidden;
+  clip-path: polygon(0 7%,14% 1%,37% 3%,61% 0,69% 5%,97% 2%,100% 5%,99% 92%,91% 98%,72% 93%,45% 100%,13% 94%,0 99%);
+}
+#root .cpp-cityline .cpp-print-image img { object-position: 50% 97%; }
+#root .management-header { border-bottom: 1px dashed var(--edge); background: var(--chrome) var(--fiber); }
+#root .management-header .cpp-print--strip { height: 31px; width: clamp(68px, 14vw, 180px); margin-inline-start: auto; overflow: hidden; }
+#root .management-header .cpp-print-image { height: 31px; }
+#root .management-header .cpp-print--strip img { object-position: var(--focal); }
+#root :is(.status-bar,.content-heading,.navigation-row) { border-color: var(--line); background-image: var(--fiber); }
+#root .welcome { align-items: safe center; padding: 45px 26px; }
+#root .welcome-content, #root .welcome-content:has(> .welcome-status) {
+  width: min(100%, 555px); text-align: center; align-self: center; margin: auto; padding: 0 0 16px;
+}
+#root .welcome-content .cpp-print--home { width: 100%; margin: auto; gap: 4px; }
+#root .welcome-content .cpp-print--home .cpp-print-image { height: clamp(155px,34vh,318px); aspect-ratio: auto; transform: rotate(-.65deg); }
+#root .cpp-print--home .cpp-print-image img { inset: 3% 1.65%; width: 96.7%; height: 94%; object-position: var(--focal); }
+#root .cpp-print--home .cpp-print-mark { font-size: 14px; }
+#root .welcome h1:has(+ .welcome-status) { font-size: clamp(2rem,3vw,2.58rem); margin: 14px 0 0; }
+#root .welcome .welcome-status { min-height: 5px; margin-bottom: 18px; }
+#root .start-project-box { border-radius: 11px 14px 9px 12px; background: var(--input); }
+#root .start-project-row { text-align:start; padding: 16px; }
+#root .start-project-row .primary { padding-inline: 14px; }
+#root .environment-shield-badge { background: var(--selected); color: var(--hue); }
+@media(max-height:680px) {
+  #root .settings-page .settings-sidebar { padding-block: 8px; }
+  #root .settings-page .settings-sidebar h2 { margin-block: 5px 6px; font-size: 1.4rem; }
+  #root .settings-page .settings-sidebar nav { margin-bottom: 6px; }
+  #root .settings-page .settings-sidebar nav button { min-height: 30px; padding-block: 3px; }
+  #root .settings-page .settings-nav-divider { margin-block: 4px; }
+  #root .cpp-chapter-header { min-height: 90px; margin-bottom: 16px; }
+  #root .cpp-heading { padding-block: 12px; }
+  #root .cpp-heading h3 { font-size: 1.72rem; }
+  #root .sidebar-top { min-height: 46px; }
+  #root .sidebar-navigation { padding-block: 6px; }
+  #root .sidebar-bottom .cpp-cityline { display: none; }
+  #root .welcome { padding: 34px 21px 19px; }
+  #root .welcome .cpp-print-image { max-height: 175px; }
+  #root .welcome .cpp-print-mark { display: none; }
+  #root .welcome h1:has(+ .welcome-status) { margin: 12px 0 0; font-size: 1.8rem; }
+}
+@media(max-width:995px) {
+  #root .settings-page .settings-sidebar { width: 205px; padding-inline: 12px; }
+  #root .settings-page { --s-gutter: 24px; }
+}
+@media(max-width:725px) {
+  #root .settings-page .settings-sidebar { width: 167px; padding-inline: 7px; }
+  #root .settings-page .settings-sidebar nav button { font-size: .94rem; gap: 6px; white-space:normal; }
+  #root .settings-page { --s-gutter: 16px; }
+  #root .cpp-print--thumb { width: 32%; }
+}
+
+/* Secondary surfaces share the surrounding chapter's ink and stock. */
+#root .modal, #root .host-approval-modal {
+  border-radius: 15px 12px 16px 12px; border: 1px solid var(--edge);
+  box-shadow: 0 16px 46px -15px #161a2a56, 0 2px 0 var(--printing-shadow);
+}
+#root .modal-scrim:not(.anchored-modal-scrim) { background-color: #1b202f55; }
+#root .modal-head {
+  padding-inline-start: 16px; display: flex; gap: 13px; flex: none; height: auto;
+  min-height: 68px; padding-block: 9px; background: var(--chrome) var(--fiber);
+  border-bottom: 1px dashed var(--edge);
+}
+#root .modal-head::before, #root .host-approval-head::after {
+  content: ""; display: block; width: 42px; height: 42px; flex: none;
+  background: var(--painting) var(--focal) / cover no-repeat;
+  border: 2px solid var(--plate-edge); box-shadow: 0 0 0 1px var(--line), 1px 2px 3px var(--printing-shadow); transform: rotate(-4deg);
+}
+#root .modal-head h2 { flex: 1; min-width: 0; line-height: 1.34; font-size: 1.34rem; overflow-wrap: anywhere; }
+#root .modal-head .close-modal { margin-inline-start:auto; flex:none; }
+#root .modal-footer { border-top-color: var(--line); background: var(--chrome) var(--fiber); }
+#root .anchored-modal-scrim .modal-head { min-height: 43px; padding-inline: 12px; gap: 9px; }
+#root .anchored-modal-scrim .modal-head h2 { font-size: 1.03rem; }
+#root .anchored-modal-scrim .modal-head::before { width: 22px; height:22px; }
+#root :is(.host-approval-head,.account-menu-label) { background-color: var(--chrome); }
+#root .host-approval-head::after { width: 36px; height: 36px; margin-inline: 3px 8px; }
+body :is(.menu,.terminal-create-menu,.account-menu,.inline-select-list,.sidebar-action-menu,.terminal-context-menu,.popup-menu,.project-actions-menu,[role="menu"]:not(nav)) {
+  border-radius: 10px 13px 9px 12px; background: var(--paper) var(--fiber);
+  border: 1px solid var(--edge); color: var(--ink);
+  box-shadow: 0 10px 30px -7px var(--printing-shadow), 1px 3px 0 color-mix(in srgb, var(--line) 72%, transparent);
+}
+body :is(.menu,.terminal-create-menu,.account-menu,.inline-select-list) :is([role=menuitem], [role=option]):is(:hover,[data-active=true]) {
+  background-color: var(--selected); color: var(--strong);
+}
+body :is(.toast,.icon-hint,.floating-tooltip,[role=tooltip]) { border-radius: 8px 6px 8px 7px; }
+#root .cpp-portfolio {
+  border: none; padding: 0; background: transparent; max-width: none; max-height: none;
+  color: var(--ink); overflow: visible; margin: auto; width: max-content;
+}
+#root .cpp-portfolio::backdrop { background: rgb(19 23 30 / 64%); backdrop-filter: blur(5px); }
+#root .cpp-mat {
+  margin: 0; padding: 11px 19px 19px; border: 1px solid var(--line);
+  border-radius: 13px 11px 15px 9px; background: var(--paper) var(--fiber);
+  box-shadow: 0 20px 72px #16141a55; --side: min(70vh, 70vw, 710px);
+}
+#root .cpp-mat header, #root .cpp-easel, #root .cpp-caption, #root .cpp-filmstrip {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+#root .cpp-mat header { padding: 0 0 9px; }
+#root .cpp-mat header strong { font-size: 18px; }
+#root .cpp-mat header span { margin-inline-start: auto; font: 12px Georgia,serif; letter-spacing: .15em; }
+#root .cpp-easel > img { width: var(--side); height: var(--side); display:block; object-fit:contain; box-shadow: 0 0 0 1px var(--line); }
+#root .cpp-easel .icon-button { width: 35px; height:35px; border: 1px solid var(--line); border-radius: 50%; }
+#root .cpp-caption { padding: 12px 0 16px; justify-content: center; color: var(--muted); font-size: 12px; }
+#root .cpp-caption b { font-family: var(--display-face); font-size: 19px; color:var(--strong); }
+#root .cpp-caption span + span { padding-inline-start:14px; border-left: 1px solid var(--edge); }
+#root .cpp-filmstrip { justify-content: center; gap: 7px; }
+#root .cpp-filmstrip button { background: transparent; border: 1px solid transparent; padding: 3px; min-height: 0; border-radius: 5px; }
+#root .cpp-filmstrip button[aria-current=page] { border-color: var(--ink); }
+#root .cpp-filmstrip button:hover { background: var(--selected); }
+#root .cpp-filmstrip img { display:block; width: clamp(24px, 5.2vh, 43px); height: clamp(24px,5.2vh,43px); border-radius: 2px; }
+@media(max-height:640px) { #root .cpp-mat { --side: min(64vh,65vw); } }
+@media(max-width:620px), (max-height:490px) {
+  #root .cpp-mat { padding: 9px; --side: min(61vh,73vw); }
+  #root .cpp-easel { gap: 5px; }
+  #root .cpp-easel .icon-button { width: 27px; height: 27px; }
+  #root .cpp-filmstrip { gap: 2px; }
+  #root .cpp-filmstrip img { width: 8vw; height:8vw; max-width:36px; max-height: 36px; }
+  #root .cpp-caption { padding-block: 6px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #root .cpp-print *, #root .cpp-print, #root button.primary { transition: none; }
+}
+:root[data-reduced-motion=true] #root .cpp-print *, :root[data-reduced-motion=true] #root button.primary { transition: none; }
+:root[data-preset=high-contrast] :is(body, #root) { --fiber:none; --edge:var(--line); --hue:var(--ink); --draw-ink:var(--ink); }
+:root[data-preset=high-contrast] #root .cpp-inscription { background:var(--paper); color:var(--ink); }
+@media(forced-colors:active) {
+  :is(body, #root) { --fiber:none; }
+  #root .cpp-print { border: 1px solid ButtonText; }
+}
+
+#root .cpp-pigment { opacity: .92; stroke: none; }
+#root :is(.primary, .danger) .cpp-pigment { opacity: .48; }
+
+/* Fit the whole activity year in an 820-point window. The scroll fallback
+   remains available at extreme zoom. */
+#root .token-heatmap {
+  min-width: calc(var(--token-weeks) * 8px);
+  grid-template-columns: repeat(var(--token-weeks), minmax(0,1fr));
+  grid-template-rows: 22px repeat(7,auto);
+  gap: clamp(2px,.25vw,4px);
+}
+#root .token-cell { border-radius: 22% 34% 29% 21%; }
+
+#root .account-field input:focus-visible {
+  border-color: var(--hue); outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hue) 17%,transparent);
+}
+@media (forced-colors: active) {
+  #root .account-field input:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}
+#root .account-field .password-input input { padding-inline-end: 43px; }
+
+/* Keep hit targets stable from pointer down to pointer up. */
+#root .password-input > button,
+#root .password-input > button:is(:active,:focus,:hover) {
+  inset-block: 0; inset-inline: auto 5px; margin-block: auto;
+  transform: none; z-index: 1;
+}
+#root .plugin-sidebar[data-plate="6"] {
+  --hue: var(--paint); --inkfill: color-mix(in srgb,var(--hue) 30%,var(--paper));
+  background: color-mix(in srgb,var(--paint) 7%,var(--paper)) var(--fiber);
+}
+:root[data-theme="dark"] #root .plugin-sidebar[data-plate="6"] { --hue: var(--night-paint); }
+#root .plugin-sidebar .cpp-print--strip { margin: 5px 13px 4px; width:auto; padding:0; flex:none; }
+#root .plugin-sidebar .cpp-print--strip .cpp-print-image {
+  height:clamp(43px,8vh,80px); overflow:hidden; border-radius: 4px 10px 8px 6px;
+}
+#root .plugin-sidebar .cpp-print--strip img { object-position: 50% 43%; }
+
+#root .cpp-repair { display:flex; flex-direction:column; min-height:0; height:100vh; color:var(--ink); background:var(--paper) var(--fiber); }
+#root .cpp-repair main { display:grid; overflow:auto; grid-template-columns: minmax(170px, 350px) minmax(0, 560px); gap:clamp(32px,6vw,90px);
+  padding:clamp(24px,6vw,80px); flex:1; justify-content:center; align-items:safe center; }
+#root .cpp-repair h2 { font:700 2rem/1.32 var(--display-face); margin:12px 0; }
+#root .cpp-repair article { line-height:1.73; }
+#root .cpp-repair .settings-group { padding:17px 21px; margin-block:19px; border:1px solid var(--line); border-radius:9px 11px 8px 12px; background:var(--input); }
+#root .cpp-repair .footnote { color:var(--muted); }
+#root .cpp-repair button.primary { min-height:42px; padding:0 23px; }
+@media(max-width:680px) { #root .cpp-repair main {grid-template-columns:minmax(0,1fr);} #root .cpp-repair .cpp-print {width:45%;} }

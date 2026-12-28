@@ -1,0 +1,20 @@
+html:root {
+  --ink:#262f38; --muted:#535e63; --paper:#fffcf3; --surround:#ede9dd;
+  --soft:#eef0e5; --line:#d0d3c9; --selected:#d3e6dc;
+  --focus:#07635d; --green:#105f5d; --error:#ac3634; --button-ink:#fffef8;
+  --hue:var(--green); --ochre:#f2b83a; --rouge:#d44c35;
+}
+@media(prefers-color-scheme:dark) {
+  html:root { --ink:#eee8dc;--muted:#c1c1b8;--paper:#202728;--surround:#171c20;--soft:#253135;--line:#425359;--selected:#2d4947;--focus:#75e5c9;--green:#8ddbc6;--error:#ffa692;--button-ink:#132b28; }
+}
+.mobile-app .topbar, .mobile-app .workspace-sidebar, .mobile-app .drawer, .mobile-app .workspace-pane {
+  background-color:var(--paper); background-image:url("./paper-fibres.svg");
+}
+.mobile-app .workspace-topbar { border-bottom: 1px dashed var(--line); }
+.mobile-app .brand-mark { border-radius:0; }
+.mobile-app .workspace-sidebar::before, .mobile-app .drawer > header::after {
+  content:""; display:block; height:54px; flex:none; margin:6px; border-radius:8px;
+  background:url("/plates/07-whalecity.webp") 50% 94%/cover;
+}
+.mobile-app .icon-button { border-radius:9px 7px 10px 7px; }
+.mobile-app button.primary { background:var(--green);color:var(--button-ink); border-radius:9px 7px 10px 7px; }
